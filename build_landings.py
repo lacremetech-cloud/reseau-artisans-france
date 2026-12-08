@@ -58,6 +58,10 @@ def page(p):
     revs = "".join(f'<figure class="card review" style="margin:0"><div class="stars">★★★★★</div><blockquote>« {t} »</blockquote><figcaption><b>{n}</b> · Avis Google · octobre 2026</figcaption></figure>' for t, n in REVIEWS)
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"])
     trust = "".join(f'<div class="trust-item"><span class="t-ic" aria-hidden="true">{i}</span><div><b>{t}</b><p>{d}</p></div></div>' for i, t, d in TRUST)
+    if p.get("hero"):
+        hero_media = '<img src="../assets/%s" alt="%s" width="1200" height="800" style="width:100%%;height:auto;border-radius:6px"><p class="illus">%s</p>' % (p["hero"], p["hero_alt"], p["illus"])
+    else:
+        hero_media = slider(p["before"], p["after"], p["before_alt"], p["after_alt"], eager=True) + '<p class="illus">Faites glisser pour comparer · %s</p>' % p["illus"]
     gallery = "".join(slider(b, a, ab, aa) for b, a, ab, aa in p.get("gallery", []))
     zones = "".join(f'<span class="chip">{z}</span>' for z in ZONES)
     wa = p.get("wa")
@@ -79,7 +83,7 @@ def page(p):
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:title" content="{p['title']}">
 <meta property="og:description" content="{p['desc']}">
-<meta property="og:image" content="https://reseauartisansfrance.com/assets/{p['after']}">
+<meta property="og:image" content="https://reseauartisansfrance.com/assets/{p.get('hero') or p['after']}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo+Black&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/landing.css">
@@ -100,8 +104,7 @@ def page(p):
     <p class="lead">{p['lead']}</p>
     {wa_box}
     <ul class="ticks">{ticks}</ul>
-    {slider(p['before'], p['after'], p['before_alt'], p['after_alt'], eager=True)}
-    <p class="illus">Faites glisser pour comparer · {p['illus']}</p>
+    {hero_media}
   </div>
 
   <form class="form-card" id="devis" data-page="{p['slug']}" data-cta="{p['cta']}" novalidate>
@@ -262,11 +265,39 @@ CH = dict(
  final_title="Ne passez pas l'hiver avec une chaudière fatiguée", final_sub="Décrivez votre situation en 2 minutes : un chauffagiste vous rappelle.",
 )
 
+CE = dict(
+ slug="chauffe-eau",
+ title="Remplacement de ballon d'eau chaude – Drôme, Ardèche, Grenoble | Réseau Artisans France",
+ desc="Ballon d'eau chaude qui fuit, trop vieux ou plus d'eau chaude ? Remplacement de chauffe-eau électrique : dépose, pose et mise en service. Devis gratuit.",
+ eyebrow="Chauffe-eau · Drôme · Ardèche · Isère",
+ h1="Plus d'eau chaude ou ballon fatigué ? <em>On le remplace<span class=\"js-ville-wrap\"></span>.</em>",
+ lead="Remplacement de ballon d'eau chaude électrique (100 à 300 litres) : <b>un plombier près de chez vous</b> vient voir, vous explique et vous donne un devis clair avant de commencer.",
+ ticks=["Prix juste : devis gratuit, détaillé, sans surprise", "Dépose de l'ancien ballon et évacuation comprises", "Pose, raccordements et mise en service", "Plombiers locaux, plus de 10 ans d\'expérience"],
+ hero="plombier-intervention.jpg", hero_alt="Plombier en intervention", illus="Photo d'illustration.",
+ after="plombier-intervention.jpg",
+ form_title="Votre devis chauffe-eau", form_hint="2 minutes. Un plombier vous rappelle rapidement.",
+ projets=["Remplacer mon ballon", "Ballon qui fuit", "Plus d'eau chaude", "Autre demande"],
+ delais=["Urgent", "Cette semaine", "Dans le mois", "Je me renseigne"],
+ placeholder="Ex. : ballon de 200 litres dans le garage, il a 15 ans et fuit par le bas…",
+ cta="Recevoir mon devis gratuit", sticky="Mon devis gratuit",
+ steps_sub="Vous savez ce qui sera fait et combien ça coûte avant de vous engager.",
+ steps=[("Vous nous contactez", "Formulaire ou téléphone : dites-nous la contenance et ce qui ne va pas."), ("Diagnostic", "Le plombier regarde l'installation : réparer (résistance, groupe de sécurité) ou remplacer."), ("Devis clair", "Ballon, dépose, pose et mise en service : tout est détaillé."), ("Installation", "Ancien ballon retiré, nouveau posé, raccordé et mis en chauffe.")],
+ list_title="Ce que nous faisons", list_sub="Pour les chauffe-eau électriques des maisons et appartements.",
+ list=["Remplacement de ballon d'eau chaude électrique", "Ballon vertical, horizontal ou sur trépied", "Dépose et évacuation de l'ancien ballon", "Groupe de sécurité neuf et raccordements", "Mise en service et contrôle", "Réparation : résistance, thermostat, groupe de sécurité"],
+ photos_title="Votre installation entre de bonnes mains", photos=[("plombier-intervention.jpg", "Plombier en intervention"), ("intervention-raccord.jpg", "Raccordement de plomberie"), ("intervention-tuyauterie.jpg", "Tuyauterie refaite")],
+ faq=[("Faut-il réparer ou remplacer mon ballon ?", "Une résistance ou un groupe de sécurité se remplacent. Si la cuve fuit ou si le ballon a plus de 10-15 ans, le remplacement est souvent plus raisonnable. Le plombier vous donne son avis honnête."),
+      ("Combien coûte le remplacement d'un ballon d'eau chaude ?", "Le prix dépend de la contenance et de l'emplacement. Vous recevez un devis écrit qui comprend le ballon, la dépose, la pose et la mise en service, avant tout travail."),
+      ("Combien de temps dure le remplacement ?", "En général une demi-journée pour un remplacement à l'identique. Comptez ensuite quelques heures pour que l'eau chauffe."),
+      ("Quelle contenance choisir ?", "En repère : 100 litres pour 1 à 2 personnes, 150 à 200 litres pour 3 à 4, 250 à 300 litres au-delà. On en parle au téléphone."),
+      ("Intervenez-vous dans ma commune ?", "Nous intervenons dans la Drôme, le nord de l'Ardèche et l'agglomération de Grenoble. Indiquez votre commune dans le formulaire.")],
+ final_title="Retrouvez votre eau chaude rapidement", final_sub="Décrivez votre situation en 2 minutes : un plombier vous rappelle.",
+)
+
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
-    for p in (SDB, CH):
+    for p in (SDB, CH, CE):
         os.makedirs(os.path.join(here, p["slug"]), exist_ok=True)
         url = f"https://reseauartisansfrance.com/{p['slug']}/"
-        nom = "Rénovation de salle de bain" if p["slug"] == "salle-de-bain" else "Remplacement de chaudière gaz"
+        nom = {"salle-de-bain": "Rénovation de salle de bain", "chaudiere": "Remplacement de chaudière gaz", "chauffe-eau": "Remplacement de ballon d'eau chaude"}[p["slug"]]
         open(os.path.join(here, p["slug"], "index.html"), "w").write(seo.enrich(page(p), url, [(nom, url)]))
         print(p["slug"])

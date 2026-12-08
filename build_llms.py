@@ -42,7 +42,7 @@ def main():
         lines.append(f"### {dep}")
         lines.append("")
         for v in deps.get(dep, []):
-            lines.append(f"- [Plombier à {v['ville']} ({v['cp']})]({SITE}/{v['slug']}/) : aussi {', '.join(v['voisines'][:5])}")
+            lines.append(f"- [Plombier à {v['ville']} ({v['cp']})]({SITE}/{v['slug']}/) : aussi {', '.join([c for g, _ in v['communes'] for c in g.split(', ')][:6])}")
         lines.append("")
     lines += ["## Bon à savoir", "",
               "- Intervention 24h/24 et 7j/7, y compris le soir, le week-end et les jours fériés ; le tarif est annoncé avant l'intervention.",

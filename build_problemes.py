@@ -85,8 +85,8 @@ LIEUX = [None,
 
 # Villes en plus, seulement pour le débouchage (gros chantiers facturés : Romans, pays voironnais…)
 LIEUX_DEBOUCHAGE = [dict(ville="Romans-sur-Isère", cp="26100", slug="romans-sur-isere", page="plombier-romans-sur-isere"),
-                    dict(ville="Voiron", cp="38500", slug="voiron", page="plombier-voiron"),
-                    dict(ville="Montélimar", cp="26200", slug="montelimar", page="plombier-montelimar"),
+                    dict(ville="Voiron", cp="38500", slug="voiron", page="plombier-grenoble"),
+                    dict(ville="Montélimar", cp="26200", slug="montelimar", page="plombier-valence"),
                     dict(ville="Tournon-sur-Rhône", cp="07300", slug="tournon-sur-rhone", page="plombier-tournon-sur-rhone"),
                     dict(ville="Vienne", cp="38200", slug="vienne", page="plombier-vienne"),
                     dict(ville="Annonay", cp="07100", slug="annonay", page="plombier-annonay")]
@@ -178,10 +178,24 @@ def update_home(villes):
 
 def sitemap(slugs):
     d = datetime.date.today().isoformat()
-    urls = ["", "salle-de-bain/", "chaudiere/"] + [x + "/" for x in slugs]
+    urls = ["", "salle-de-bain/", "chaudiere/", "chauffe-eau/"] + [x + "/" for x in slugs]
     body = "\n".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{d}</lastmod></url>" for u in urls)
     open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n')
+
+
+def redirections(red):
+    """Écrit les redirections 301 dans vercel.json et supprime les dossiers des anciennes pages."""
+    import shutil
+    p = os.path.join(HERE, "vercel.json")
+    conf = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    conf["redirects"] = [{"source": f"/{old}{suf}", "destination": f"/{new}/", "permanent": True}
+                         for old, new in sorted(red.items()) for suf in ("", "/")]
+    open(p, "w", encoding="utf-8").write(json.dumps(conf, ensure_ascii=False, indent=2) + "\n")
+    for old in red:
+        d = os.path.join(HERE, old)
+        if os.path.isdir(d):
+            shutil.rmtree(d)
 
 
 if __name__ == "__main__":
@@ -202,4 +216,5 @@ if __name__ == "__main__":
     import build_conseils
     slugs += build_conseils.build()            # 4. conseils (blog)
     sitemap(slugs)                             # 5. sitemap
+    redirections(build_villes.REDIRECTIONS)    # 6. anciennes pages ville -> 301
     print(len(slugs), "pages :", ", ".join(slugs))

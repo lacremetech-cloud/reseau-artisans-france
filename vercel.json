@@ -1,0 +1,284 @@
+{
+  "redirects": [
+    {
+      "source": "/plombier-beaumont-les-valence",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-beaumont-les-valence/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-bourg-de-peage",
+      "destination": "/plombier-romans-sur-isere/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-bourg-de-peage/",
+      "destination": "/plombier-romans-sur-isere/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-chabeuil",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-chabeuil/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-crest",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-crest/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-davezieux",
+      "destination": "/plombier-annonay/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-davezieux/",
+      "destination": "/plombier-annonay/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-echirolles",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-echirolles/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-etoile-sur-rhone",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-etoile-sur-rhone/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-eybens",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-eybens/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-fontaine",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-fontaine/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-la-voulte-sur-rhone",
+      "destination": "/plombier-guilherand-granges/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-la-voulte-sur-rhone/",
+      "destination": "/plombier-guilherand-granges/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-le-pont-de-claix",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-le-pont-de-claix/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-livron-sur-drome",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-livron-sur-drome/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-loriol-sur-drome",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-loriol-sur-drome/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-meylan",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-meylan/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-moirans",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-moirans/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-montelier",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-montelier/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-montelimar",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-montelimar/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-portes-les-valence",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-portes-les-valence/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-privas",
+      "destination": "/plombier-guilherand-granges/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-privas/",
+      "destination": "/plombier-guilherand-granges/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-roussillon",
+      "destination": "/plombier-annonay/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-roussillon/",
+      "destination": "/plombier-annonay/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-saint-egreve",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-saint-egreve/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-saint-marcel-les-valence",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-saint-marcel-les-valence/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-saint-martin-d-heres",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-saint-martin-d-heres/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-saint-peray",
+      "destination": "/plombier-guilherand-granges/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-saint-peray/",
+      "destination": "/plombier-guilherand-granges/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-saint-rambert-d-albon",
+      "destination": "/plombier-saint-vallier/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-saint-rambert-d-albon/",
+      "destination": "/plombier-saint-vallier/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-sassenage",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-sassenage/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-seyssinet-pariset",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-seyssinet-pariset/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-voiron",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/plombier-voiron/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    }
+  ]
+}
