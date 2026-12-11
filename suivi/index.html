@@ -190,9 +190,9 @@ const API = '/api/suivi';
 const REVIEW = 'https://g.page/r/Cd-3QXPqZL6kEBM/review';
 const SRC = {lsa:'Google (LSA)',google_ads:'Google Ads',meta:'Facebook / Insta',site:'Site web',fiche_google:'Fiche Google',bouche_a_oreille:'Bouche-à-oreille',autre:'Autre',inconnu:'À préciser'};
 const SRC_PICK = ['lsa','google_ads','meta','fiche_google','site','bouche_a_oreille','autre'];
-const ST = {nouveau:'Nouveau',relancer:'À relancer',rappele:'Rappelé',devis:'Devis envoyé',planifie:'Intervention planifiée',termine:'Facturé',perdu:'Perdu',faux:'Faux lead'};
-const ST_PICK = ['relancer','rappele','devis','planifie','termine','perdu','faux'];
-const ST_BTN = {termine:'💶 Facturé',relancer:'📵 Pas répondu → à relancer',rappele:'✅ Eu au téléphone'};
+const ST = {nouveau:'Nouveau',relancer:'À rappeler',rappele:'Rappelé',devis:'Devis à suivre',planifie:'Intervention planifiée',termine:'Facturé',perdu:'Perdu',faux:'Faux lead'};
+const ST_PICK = ['relancer','devis','planifie','perdu','faux','termine'];
+const ST_BTN = {devis:'📄 Devis envoyé → à suivre',relancer:'📵 Pas de réponse → à rappeler',planifie:'🗓️ Intervention planifiée',perdu:'🚫 Ne veut pas → perdu',faux:'⛔ Faux lead',termine:'💶 Facturé (après intervention)'};
 const PLAT = {meta:'Meta (Facebook / Insta)',google_ads:'Google Ads',lsa:'Google LSA'};
 const RATE = 0.25;
 const PAY = ['Intervention','Acompte','Recherche de fuite','Solde','Déplacement / devis','Autre','Remboursement'];
@@ -237,7 +237,7 @@ function buildPad(){
 function logout(){store('raf_s');S.token=null;$('#app').classList.add('hide');$('#sheet').classList.add('hide');$('#login').classList.remove('hide');pin='';drawDots()}
 
 /* ---------- liste ---------- */
-const FILTERS=[['todo','À traiter',l=>['nouveau','relancer','rappele','devis','planifie'].includes(l.statut)],['nouveau','Nouveaux',l=>l.statut==='nouveau'],['relancer','À relancer',l=>['relancer','devis'].includes(l.statut)],
+const FILTERS=[['todo','À traiter',l=>['nouveau','relancer','rappele','devis','planifie'].includes(l.statut)],['nouveau','Nouveaux',l=>l.statut==='nouveau'],['relancer','À rappeler',l=>l.statut==='relancer'],['devis','Devis à suivre',l=>l.statut==='devis'],
   ['planifie','Planifiés',l=>l.statut==='planifie'],['termine','Facturés',l=>l.statut==='termine'],['perdu','Perdus',l=>l.statut==='perdu'],['faux','Faux leads',l=>l.statut==='faux'],['all','Tous',()=>true]];
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s.\-]/g,'');
 function drawFilters(){$('#filters').innerHTML=FILTERS.map(([k,l,f])=>`<button class="chip ${S.filter===k?'on':''}" data-f="${k}">${l}<b>${S.leads.filter(f).length}</b></button>`).join('')}
@@ -249,7 +249,7 @@ function drawList(){
   $('#qinfo').classList.toggle('hide',!q);$('#qclear').classList.toggle('hide',!S.q);
   if(q)$('#qinfo').textContent=rows.length+' résultat'+(rows.length>1?'s':'')+' dans tous les clients';
   $('#filters').style.opacity=q?'.45':'1';
-  if(S.filter==='relancer'&&!q)rows.sort((a,b)=>new Date(a.relance_at||(a.statut==='devis'&&a.statut_at)||a.created_at)-new Date(b.relance_at||(b.statut==='devis'&&b.statut_at)||b.created_at));
+  if(['relancer','devis'].includes(S.filter)&&!q)rows.sort((a,b)=>new Date(a.relance_at||(a.statut==='devis'&&a.statut_at)||a.created_at)-new Date(b.relance_at||(b.statut==='devis'&&b.statut_at)||b.created_at));
   if(S.filter==='planifie')rows.sort((a,b)=>new Date(a.rdv_at||0)-new Date(b.rdv_at||0));
   $('#list').innerHTML=rows.length?rows.map(l=>`
    <div class="card lead ${l.statut==='nouveau'?'new':''}" data-id="${l.id}">
@@ -257,12 +257,12 @@ function drawList(){
      <div class="nm"><span class="who">${esc(l.nom||fmtTel(l.telephone)||'Sans numéro')}</span><span class="go" aria-hidden="true">›</span></div>
      <div class="sub">${esc([l.nom&&fmtTel(l.telephone),l.ville].filter(Boolean).join(' · '))}</div>
      <div class="resume">${esc(resume(l))}</div>
-     ${l.statut==='relancer'?`<div class="sub" style="color:#c2410c;font-weight:700;margin-top:4px">📵 Pas répondu${l.nb_relances?' · '+l.nb_relances+' tentative'+(l.nb_relances>1?'s':''):''}${l.relance_at?' · rappeler '+dt(l.relance_at):''}</div>`:''}
+     ${l.statut==='relancer'?`<div class="sub" style="color:#c2410c;font-weight:700;margin-top:4px">📵 Pas de réponse${l.nb_relances?' · '+l.nb_relances+' tentative'+(l.nb_relances>1?'s':''):''}${l.relance_at?' · rappeler '+dt(l.relance_at):''}</div>`:''}
      ${l.statut==='devis'?`<div class="sub" style="color:var(--warn);font-weight:700;margin-top:4px">📄 Devis envoyé${l.statut_at?' le '+dt(l.statut_at):''} · en attente de réponse${l.relance_at?' · relancer '+dt(l.relance_at):''}</div>`:''}
      ${l.statut==='planifie'&&l.rdv_at?`<div class="sub" style="color:#5b3fd1;font-weight:700;margin-top:4px">📅 ${dt(l.rdv_at)}</div>`:''}
      ${l.statut==='termine'?`<div class="sub" style="margin-top:4px">${l.montant!=null?'💶 '+eur(l.montant):'⚠️ Montant facturé à remplir'}${l.photos?' · 📷 '+l.photos:''} · ${l.avis_demande?'⭐ avis demandé':'avis pas demandé'}</div>`:''}
      ${l.statut!=='termine'&&+l.montant?`<div class="sub" style="margin-top:4px">💶 ${eur(l.montant)} encaissés</div>`:''}
-     ${l.telephone&&['nouveau','relancer','rappele','devis','planifie'].includes(l.statut)?`<div class="qa"><a class="call" href="tel:${l.telephone}">📞 Appeler</a><a class="wa" href="https://wa.me/${waTel(l.telephone)}" target="_blank" rel="noopener">WhatsApp</a>${['nouveau','relancer'].includes(l.statut)?`<button class="nr" data-nr="${l.id}" title="Pas répondu : à relancer">📵</button>`:''}</div>`:''}
+     ${l.telephone&&['nouveau','relancer','rappele','devis','planifie'].includes(l.statut)?`<div class="qa"><a class="call" href="tel:${l.telephone}">📞 Appeler</a><a class="wa" href="https://wa.me/${waTel(l.telephone)}" target="_blank" rel="noopener">WhatsApp</a>${['nouveau','relancer'].includes(l.statut)?`<button class="nr" data-nr="${l.id}" title="Pas de réponse : à rappeler">📵</button>`:''}</div>`:''}
    </div>`).join(''):`<div class="empty">Aucun client ici pour l'instant.</div>`;
 }
 /* petite phrase qui dit qui est le client */
@@ -341,7 +341,7 @@ function drawLead(){
     <div class="grid2">${ST_PICK.map(k=>`<button class="opt ${l.statut===k?'on':''} ${k==='relancer'?'relance-btn':''}" data-st="${k}">${ST_BTN[k]||ST[k]}</button>`).join('')}</div>
 
     <div class="${l.statut==='relancer'?'':'hide'}">
-      <div class="calc" style="background:#fff7ed;color:#9a3412">📵 Pas répondu${l.nb_relances?' · '+l.nb_relances+' tentative'+(l.nb_relances>1?'s':''):''}. Chaque appui sur « Pas répondu » compte une tentative.</div>
+      <div class="calc" style="background:#fff7ed;color:#9a3412">📵 Pas de réponse${l.nb_relances?' · '+l.nb_relances+' tentative'+(l.nb_relances>1?'s':''):''}. Chaque appui sur « Pas de réponse » compte une tentative.</div>
       <label class="f">Rappeler le</label>
       <input class="inp" type="datetime-local" data-k="relance_at" value="${localInput(l.relance_at)}">
       <div class="grid3" style="margin-top:8px"><button class="opt sm" data-rl="1h">Dans 1 h</button><button class="opt sm" data-rl="soir">Ce soir 18 h</button><button class="opt sm" data-rl="demain">Demain 9 h</button></div>
@@ -546,7 +546,7 @@ $('#periods').onclick=e=>{const b=e.target.closest('[data-p]');if(b){S.period=b.
 $('#q').oninput=e=>{S.q=e.target.value;drawList()};
 $('#qclear').onclick=()=>{S.q='';$('#q').value='';drawList();$('#q').focus()};
 $('#list').onclick=async e=>{const nr=e.target.closest('[data-nr]');
-  if(nr){try{await call('update',{id:nr.dataset.nr,patch:{statut:'relancer'}});toast('Pas répondu : à relancer ✔');refresh()}catch(err){toast(err.message)}return}
+  if(nr){try{await call('update',{id:nr.dataset.nr,patch:{statut:'relancer'}});toast('Pas de réponse : à rappeler ✔');refresh()}catch(err){toast(err.message)}return}
   if(e.target.closest('a'))return;const c=e.target.closest('[data-id]');if(c)openLead(c.dataset.id).catch(err=>toast(err.message))};
 $('#dash').onclick=e=>{const c=e.target.closest('tr[data-id]');if(c)openLead(c.dataset.id).catch(err=>toast(err.message))};
 $('#add').onclick=openNew;
