@@ -59,6 +59,40 @@ async function logEvent(leadId, by, action, detail) {
   await sql`insert into lead_events(lead_id, by_user, action, detail) values (${leadId}, ${by}, ${action}, ${detail})`;
 }
 
+// ---------- WhatsApp automatique (API officielle Meta) ----------
+// Coupé tant que WA_TOKEN, WA_PHONE_ID et WA_TEMPLATE ne sont pas définis sur Vercel.
+// WA_STATUTS : états qui déclenchent l'envoi, séparés par des virgules (défaut : perdu).
+// Un seul message par lead (wa_sent_at), seulement vers un portable français (06 / 07).
+const WA_STATUTS = (process.env.WA_STATUTS || 'perdu').split(',').map((s) => s.trim()).filter(Boolean);
+async function sendWhatsApp(lead, by) {
+  const { WA_TOKEN, WA_PHONE_ID, WA_TEMPLATE } = process.env;
+  if (!WA_TOKEN || !WA_PHONE_ID || !WA_TEMPLATE) return;
+  if (!WA_STATUTS.includes(lead.statut) || lead.wa_sent_at) return;
+  const tel = normPhone(lead.telephone);
+  if (!tel || !/^0[67]\d{8}$/.test(tel)) return;
+  try {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${WA_PHONE_ID}/messages`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${WA_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messaging_product: 'whatsapp',
+        to: '33' + tel.slice(1),
+        type: 'template',
+        template: { name: WA_TEMPLATE, language: { code: process.env.WA_LANG || 'fr' } },
+      }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) {
+      await sql`update leads set wa_sent_at = now() where id = ${lead.id}`;
+      await logEvent(lead.id, by, 'whatsapp', `Message WhatsApp envoyé (${WA_TEMPLATE})`);
+    } else {
+      await logEvent(lead.id, by, 'whatsapp', `WhatsApp non envoyé : ${txt(j?.error?.message || r.status, 200)}`);
+    }
+  } catch (e) {
+    await logEvent(lead.id, by, 'whatsapp', `WhatsApp non envoyé : ${txt(e.message, 200)}`);
+  }
+}
+
 // ---------- création / dédoublonnage d'un lead ----------
 async function upsertLead(d, by) {
   const tel = normPhone(d.telephone);
@@ -247,6 +281,7 @@ export default async function handler(req, res) {
         if (next.avis_demande !== c.avis_demande) changes.push('avis demandé : ' + (next.avis_demande ? 'oui' : 'non'));
         if (+new Date(next.rdv_at || 0) !== +new Date(c.rdv_at || 0)) changes.push('intervention : ' + (next.rdv_at ? new Date(next.rdv_at).toISOString() : '—'));
         if (changes.length) await logEvent(b.id, me.name, 'modif', changes.join(' · '));
+        if (statutChange) await sendWhatsApp({ ...c, statut: next.statut, telephone: next.telephone }, me.name);
         return send(res, 200, { ok: true });
       }
       case 'payment_add': {
