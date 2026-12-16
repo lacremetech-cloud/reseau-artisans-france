@@ -237,8 +237,8 @@ function buildPad(){
 function logout(){store('raf_s');S.token=null;$('#app').classList.add('hide');$('#sheet').classList.add('hide');$('#login').classList.remove('hide');pin='';drawDots()}
 
 /* ---------- liste ---------- */
-const FILTERS=[['todo','À traiter',l=>['nouveau','relancer','rappele','devis','planifie'].includes(l.statut)],['nouveau','Nouveaux',l=>l.statut==='nouveau'],['relancer','À rappeler',l=>l.statut==='relancer'],['devis','Devis à suivre',l=>l.statut==='devis'],
-  ['planifie','Planifiés',l=>l.statut==='planifie'],['termine','Facturés',l=>l.statut==='termine'],['perdu','Perdus',l=>l.statut==='perdu'],['faux','Faux leads',l=>l.statut==='faux'],['all','Tous',()=>true]];
+const FILTERS=[['todo','À traiter',l=>['nouveau','rappele'].includes(l.statut)],['relancer','À rappeler',l=>l.statut==='relancer'],['devis','Devis à suivre',l=>l.statut==='devis'],
+  ['planifie','Interventions planifiées',l=>l.statut==='planifie'],['termine','Facturés',l=>l.statut==='termine'],['perdu','Perdus',l=>l.statut==='perdu'],['faux','Faux leads',l=>l.statut==='faux'],['all','Tous',()=>true]];
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s.\-]/g,'');
 function drawFilters(){$('#filters').innerHTML=FILTERS.map(([k,l,f])=>`<button class="chip ${S.filter===k?'on':''}" data-f="${k}">${l}<b>${S.leads.filter(f).length}</b></button>`).join('')}
 function drawList(){
