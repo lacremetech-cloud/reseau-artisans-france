@@ -1,6 +1,66 @@
 {
   "redirects": [
     {
+      "source": "/debouchage-annonay",
+      "destination": "/plombier-annonay/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-annonay/",
+      "destination": "/plombier-annonay/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-montelimar",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-montelimar/",
+      "destination": "/plombier-valence/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-romans-sur-isere",
+      "destination": "/plombier-romans-sur-isere/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-romans-sur-isere/",
+      "destination": "/plombier-romans-sur-isere/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-tournon-sur-rhone",
+      "destination": "/plombier-tournon-sur-rhone/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-tournon-sur-rhone/",
+      "destination": "/plombier-tournon-sur-rhone/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-vienne",
+      "destination": "/plombier-vienne/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-vienne/",
+      "destination": "/plombier-vienne/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-voiron",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
+      "source": "/debouchage-voiron/",
+      "destination": "/plombier-grenoble/",
+      "permanent": true
+    },
+    {
       "source": "/plombier-beaumont-les-valence",
       "destination": "/plombier-valence/",
       "permanent": true

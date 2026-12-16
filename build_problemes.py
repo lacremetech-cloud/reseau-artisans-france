@@ -92,8 +92,17 @@ LIEUX_DEBOUCHAGE = [dict(ville="Romans-sur-Isère", cp="26100", slug="romans-sur
                     dict(ville="Annonay", cp="07100", slug="annonay", page="plombier-annonay")]
 
 
+# Depuis le 16/12/2026 : les 6 pages « débouchage + ville » ci-dessus ne sont plus générées.
+# Elles étaient identiques à 97 % (seul le nom de la ville changeait) : redirection 301 vers la page « plombier + ville ».
+REDIRECTIONS_DEBOUCHAGE = {f"debouchage-{l['slug']}": l["page"] for l in LIEUX_DEBOUCHAGE}
+
+# Pages « problème + ville » (Valence, Grenoble) : en noindex et hors sitemap tant qu'elles n'ont pas
+# de contenu propre à la ville (voir plan-pages-ville-raf.md, étape 3). Les pages restent en ligne pour la pub.
+NOINDEX_VILLE = True
+
+
 def lieux(p):
-    return LIEUX + (LIEUX_DEBOUCHAGE if p["slug"] == "debouchage" else [])
+    return LIEUX
 
 
 def base():
@@ -151,6 +160,8 @@ def page(p, lieu):
                        "address": {"@type": "PostalAddress", "streetAddress": "60 rue des Bouvreuils", "postalCode": "07100", "addressLocality": "Annonay", "addressCountry": "FR"}},
           "areaServed": [{"@type": "City", "name": c} for c in dict.fromkeys(area)]}
     s = s.replace("</head>", f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>', 1)
+    if V and NOINDEX_VILLE:
+        s = s.replace("</head>", '<meta name="robots" content="noindex, follow">\n</head>', 1)
     crumbs = [(p["nom"], f"{SITE}/{p['slug']}/")] + ([(f"{p['nom']} à {V}", url)] if V else [])
     return slug, seo.enrich(s, url, crumbs)
 
@@ -212,9 +223,10 @@ if __name__ == "__main__":
             slug, html = page(p, lieu)
             d = os.path.join(HERE, slug); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
-            slugs.append(slug)
+            if not (lieu and NOINDEX_VILLE):
+                slugs.append(slug)                 # les pages en noindex ne vont pas dans le sitemap
     import build_conseils
     slugs += build_conseils.build()            # 4. conseils (blog)
     sitemap(slugs)                             # 5. sitemap
-    redirections(build_villes.REDIRECTIONS)    # 6. anciennes pages ville -> 301
+    redirections({**build_villes.REDIRECTIONS, **REDIRECTIONS_DEBOUCHAGE})    # 6. anciennes pages ville et débouchage -> 301
     print(len(slugs), "pages :", ", ".join(slugs))
